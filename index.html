@@ -1,732 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammad Tajwar Chowdhury | Portfolio</title>
-  <meta name="description" content="Portfolio of Mohammad Tajwar Chowdhury — Computer Vision Engineer, Deep Learning, Python projects." />
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f7fafc;
-      --surface: #ffffff;
-      --surface-strong: #eef4fb;
-      --text: #111827;
-      --muted: #475569;
-      --accent: #1d4ed8;
-      --accent-soft: #bfdbfe;
-      --border: rgba(15, 23, 42, 0.08);
-      --radius: 24px;
-      --shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
-    }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mohammad Tajwar Chowdhury | Computer Vision Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --surface2:#f1f5f9;
+  --text:#0f172a;
+  --muted:#64748b;
+  --accent:#2563eb;
+  --accent-light:#eff6ff;
+  --accent-mid:#bfdbfe;
+  --border:rgba(15,23,42,0.08);
+  --radius:20px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
 
-    * {
-      box-sizing: border-box;
-    }
+/* ─── LAYOUT ─── */
+.page{width:min(1100px,calc(100% - 2rem));margin:0 auto;padding:2rem 0 5rem}
 
-    html {
-      scroll-behavior: smooth;
-    }
+/* ─── NAV ─── */
+nav.top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 0 1.5rem;margin-bottom:2rem;
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{font-size:1rem;font-weight:700;color:var(--accent);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:0.875rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
 
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top left, #e0efff 0%, transparent 35%),
-                  radial-gradient(circle at bottom right, #f3e8ff 0%, transparent 30%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+/* ─── HERO ─── */
+.hero-wrap{
+  display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:28px;
+  padding:3rem;margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+}
+.hero-wrap::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-light);color:var(--accent);
+  font-size:0.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 14px;border-radius:999px;margin-bottom:1.25rem;
+  border:1px solid var(--accent-mid);
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;
+  box-shadow:0 0 0 2px rgba(34,197,94,.2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(34,197,94,.2)}50%{box-shadow:0 0 0 5px rgba(34,197,94,.08)}}
+.hero h1{
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.08;
+  letter-spacing:-0.04em;margin-bottom:1rem;
+}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:50ch;line-height:1.75;margin-bottom:1.75rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:0.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:.75rem 1.4rem;border-radius:999px;font-weight:600;font-size:.9rem;
+  transition:all .2s;cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#fff;border:1.5px solid var(--accent)}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent-mid)}
+.btn-ghost:hover{background:var(--accent-light);transform:translateY(-1px)}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+.hero-photo{
+  width:160px;height:160px;border-radius:50%;
+  background:linear-gradient(135deg,#dbeafe,#eff6ff);
+  border:3px solid var(--accent-mid);overflow:hidden;flex-shrink:0;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
+/* ─── STATS STRIP ─── */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem;
+}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem 1.5rem;text-align:center;
+}
+.stat-num{font-size:1.75rem;font-weight:800;color:var(--accent);letter-spacing:-0.03em}
+.stat-label{font-size:0.8rem;color:var(--muted);margin-top:2px;font-weight:500}
 
-    .page {
-      width: min(1200px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 2.5rem 0 4rem;
-    }
+/* ─── SECTION ─── */
+section{margin-bottom:3rem}
+.sec-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.25rem}
+.sec-label{
+  font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--accent);
+}
+.sec-line{flex:1;height:1px;background:var(--border)}
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 0 0 1rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.25rem}
+.about-text{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.75rem;
+}
+.about-text p{color:var(--muted);font-size:.97rem;line-height:1.8}
+.contact-block{
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;
+}
+.ci{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.ci-icon{
+  width:32px;height:32px;border-radius:10px;
+  background:#dbeafe;color:#1e40af;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;
+}
+.ci a{color:var(--accent)}
 
-    .brand {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+/* ─── SKILLS ─── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.875rem}
+.skill-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:1.1rem 1.25rem;
+}
+.skill-card h3{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.5rem}
+.skill-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
 
-    .brand-title {
-      font-size: clamp(1.65rem, 2vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-    }
+/* ─── PROJECTS ─── */
+.projects-grid{display:grid;gap:1rem}
+.proj{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.6rem;transition:border-color .2s,transform .2s;
+}
+.proj:hover{border-color:var(--accent-mid);transform:translateY(-2px)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.proj-title{font-size:1rem;font-weight:700;margin-bottom:.2rem}
+.proj-stack{font-size:.83rem;color:var(--muted);font-style:italic}
+.proj-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.82rem;font-weight:600;color:var(--accent);
+  border:1px solid var(--accent-mid);border-radius:999px;
+  padding:.45rem .9rem;background:var(--accent-light);
+  transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.proj-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.proj-link svg{width:13px;height:13px;fill:currentColor}
+.proj-desc{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem}
+.badge{
+  padding:.35rem .8rem;border-radius:999px;font-size:.78rem;font-weight:600;
+  background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;
+}
 
-    .brand-tagline {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+/* ─── EDUCATION ─── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.edu-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;
+}
+.edu-card h3{font-size:.95rem;font-weight:700;color:var(--accent);margin-bottom:.5rem}
+.edu-card p,.edu-card li{font-size:.9rem;color:var(--muted);margin-bottom:.25rem}
+.edu-card ul{padding-left:1.1rem;margin-top:.5rem}
+.edu-card a{color:var(--accent)}
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
-    }
+/* ─── FOOTER ─── */
+footer{text-align:center;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
 
-    nav a {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    .intro {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 2rem;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 4vw, 3.5rem);
-      line-height: 1.05;
-    }
-
-    .hero p {
-      margin: 1rem 0 1.5rem;
-      max-width: 56ch;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .hero .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .contact-area {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .profile-photo {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(29, 78, 216, 0.12);
-      box-shadow: 0 24px 40px rgba(15, 23, 42, 0.08);
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      justify-self: center;
-    }
-
-    .profile-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .button,
-    .button-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.9rem 1.5rem;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .button {
-      background: var(--accent);
-      color: white;
-      box-shadow: 0 16px 28px rgba(29, 78, 216, 0.18);
-    }
-
-    .button-secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .button:hover,
-    .button-secondary:hover {
-      transform: translateY(-1px);
-    }
-
-    .contact-grid {
-      display: grid;
-      gap: 0.75rem;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.6rem;
-      color: var(--muted);
-    }
-
-    .contact-item {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.9rem;
-      align-items: center;
-      font-size: 0.97rem;
-    }
-
-    .contact-item span {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.3rem;
-      height: 2.3rem;
-      border-radius: 0.85rem;
-      background: #e2e8f0;
-      color: #1e3a8a;
-      font-size: 1rem;
-    }
-
-    .contact-item a {
-      color: var(--accent);
-      word-break: break-word;
-    }
-
-    section {
-      margin-bottom: 2rem;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 1.75rem;
-    }
-
-    .skills-grid {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    }
-
-    .skill-card {
-      padding: 1rem;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.95));
-      border: 1px solid rgba(29, 78, 216, 0.12);
-    }
-
-    .skill-card h3 {
-      font-size: 0.95rem;
-      margin-bottom: 0.65rem;
-      color: #1e3a8a;
-    }
-
-    .skill-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.7;
-    }
-
-    .projects-grid {
-      display: grid;
-      gap: 1.4rem;
-    }
-
-    .project-card {
-      border-radius: 28px;
-      padding: 1.6rem;
-      background: white;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.05);
-    }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-
-    .project-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--accent);
-      font-size: 0.92rem;
-      font-weight: 700;
-      border: 1px solid rgba(29, 78, 216, 0.18);
-      border-radius: 999px;
-      padding: 0.65rem 0.95rem;
-      background: transparent;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .project-link:hover {
-      transform: translateY(-1px);
-      background: rgba(59, 130, 246, 0.08);
-      border-color: rgba(29, 78, 216, 0.35);
-    }
-
-    .project-link-icon {
-      width: 16px;
-      height: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      fill: currentColor;
-    }
-
-    .project-stack {
-      font-style: italic;
-      color: #475569;
-      margin-bottom: 0.85rem;
-      font-size: 0.95rem;
-    }
-
-    .project-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.7;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-
-    .badge {
-      padding: 0.55rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid rgba(29, 78, 216, 0.12);
-    }
-
-    .grid-2 {
-      display: grid;
-      gap: 1.4rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .detail-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .detail-card h3 {
-      margin-top: 0;
-      font-size: 1rem;
-      color: #1d4ed8;
-    }
-
-    .detail-card p,
-    .detail-card li {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .detail-card ul {
-      padding-left: 1.2rem;
-      margin: 0.8rem 0 0;
-    }
-
-    footer {
-      margin-top: 0.5rem;
-      padding-top: 1rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .highlight {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    @media (max-width: 900px) {
-      .intro {
-        grid-template-columns: 1fr;
-      }
-
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      nav {
-        width: 100%;
-      }
-
-      .hero,
-      .contact-grid,
-      .project-card,
-      .detail-card {
-        padding: 1.4rem;
-      }
-
-      .button,
-      .button-secondary {
-        width: 100%;
-      }
-    }
-  </style>
+/* ─── RESPONSIVE ─── */
+@media(max-width:860px){
+  .hero-wrap{grid-template-columns:1fr}
+  .hero-photo{width:100px;height:100px}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  nav.top{flex-direction:column;align-items:flex-start;gap:.75rem}
+  .hero-wrap{padding:1.75rem}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+}
+</style>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="brand">
-        <div class="brand-title">Mohammad Tajwar Chowdhury</div>
-        <div class="brand-tagline">Computer Vision Engineer · Deep Learning · Python</div>
+<div class="page">
+
+<!-- NAV -->
+<nav class="top">
+  <div class="nav-brand">Tajwar.CV</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap" style="margin-bottom:1.25rem">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="status-dot"></span>Open to remote opportunities</div>
+    <h1>Building practical<br><span>computer vision</span><br>systems that ship.</h1>
+    <p class="hero-sub">Self-taught CV Engineer with a strong foundation in deep learning, tracking, ReID, crowd analysis, and anomaly detection — built from scratch, evaluated rigorously.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="https://github.com/tajwarchy" target="_blank">GitHub</a>
+      <a class="btn btn-ghost" href="mailto:tajwarchy.work@gmail.com">Email Me</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="profile-pic.jpeg" alt="Mohammad Tajwar Chowdhury"/>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-card"><div class="stat-num">12+</div><div class="stat-label">Projects shipped</div></div>
+  <div class="stat-card"><div class="stat-num">81.8%</div><div class="stat-label">ReID Rank-1</div></div>
+  <div class="stat-card"><div class="stat-num">0.965</div><div class="stat-label">Crowd anomaly AUC</div></div>
+  <div class="stat-card"><div class="stat-num">98.1%</div><div class="stat-label">Traffic sign accuracy</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header"><span class="sec-label">About</span><div class="sec-line"></div></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I invested fully in hands-on skill development after completing my B.Sc. in Computer Science at BRAC University, independently building real-world projects across image processing, classification, segmentation, tracking, person re-identification, anomaly detection, and crowd analysis.</p>
+      <p style="margin-top:.9rem">Each system is built with modular Python code, rigorous evaluation pipelines, and a strong focus on delivering working perception systems — not just notebooks.</p>
+    </div>
+    <div class="contact-block">
+      <div class="ci"><div class="ci-icon">📧</div><a href="mailto:tajwarchy.work@gmail.com">tajwarchy.work@gmail.com</a></div>
+      <div class="ci"><div class="ci-icon">📞</div><span>+880 1521 535506</span></div>
+      <div class="ci"><div class="ci-icon">📍</div><span>Dhaka, Bangladesh</span></div>
+      <div class="ci"><div class="ci-icon">🔗</div><a href="https://linkedin.com/in/mohammad-tajwar-chowdhury-962604247/" target="_blank">LinkedIn</a></div>
+      <div class="ci"><div class="ci-icon">💻</div><a href="https://github.com/tajwarchy" target="_blank">github.com/tajwarchy</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header"><span class="sec-label">Technical Skills</span><div class="sec-line"></div></div>
+  <div class="skills-grid">
+    <div class="skill-card"><h3>Languages</h3><p>Python, Shell / Bash</p></div>
+    <div class="skill-card"><h3>CV / DL Frameworks</h3><p>PyTorch, torchvision, timm, segmentation-models-pytorch, Ultralytics YOLOv8, boxmot</p></div>
+    <div class="skill-card"><h3>Computer Vision</h3><p>OpenCV, detection, segmentation, tracking, ReID, anomaly detection, crowd density, optical flow, medical imaging</p></div>
+    <div class="skill-card"><h3>Model Architectures</h3><p>EfficientNet, DenseNet, DeepLabV3+, Mask R-CNN, YOLOv8, CSRNet, ConvLSTM</p></div>
+    <div class="skill-card"><h3>Training Techniques</h3><p>Transfer learning, fine-tuning, metric learning, class-weighted loss, cosine decay, ASPP, Grad-CAM</p></div>
+    <div class="skill-card"><h3>Tracking & ReID</h3><p>StrongSORT, ByteTrack, OSNet, FAISS, cross-camera ReID, homography BEV, TrackEval</p></div>
+    <div class="skill-card"><h3>Evaluation</h3><p>scikit-learn, AP/AR, mIoU, HOTA/MOTA/IDF1, CMC/mAP, MAE/RMSE, AUC-ROC, TensorBoard</p></div>
+    <div class="skill-card"><h3>Tools & Infra</h3><p>Git, GitHub, VS Code, Conda, Colab, Kaggle API, Apple MPS, FAISS, Albumentations</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header"><span class="sec-label">Projects</span><div class="sec-line"></div></div>
+  <div class="projects-grid">
+
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Advanced Multi-Object Tracking on MOT17</div><div class="proj-stack">Python · YOLOv8m · StrongSORT · OSNet · ByteTrack · TrackEval · boxmot</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/advanced-multi-object-tracking" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <div class="intro">
-      <section class="hero">
-        <h1>Building practical computer vision systems with clean engineering and strong results.</h1>
-        <p>
-          Self-taught Computer Vision Engineer with a strong foundation in deep learning and real-world visual intelligence systems.
-          I design and ship production-quality CV projects from scratch using Python, PyTorch, YOLO, OpenCV, and modern evaluation pipelines.
-        </p>
-        <div class="actions">
-          <a class="button" href="#projects">View Projects</a>
-          <a class="button-secondary" href="mailto:tajwarchy.work@gmail.com">Email Me</a>
-        </div>
-      </section>
-
-      <aside class="contact-area">
-        <div class="profile-photo">
-          <img src="profile-pic.jpeg" alt="Profile photo of Mohammad Tajwar Chowdhury">
-        </div>
-        <div class="contact-grid">
-          <div class="contact-item"><span>📧</span><a href="mailto:tajwarchy.work@gmail.com">tajwarchy.work@gmail.com</a></div>
-          <div class="contact-item"><span>📞</span>+880 1521 535506</div>
-          <div class="contact-item"><span>📍</span>Dhaka, Bangladesh</div>
-          <div class="contact-item"><span>🔗</span><a href="https://linkedin.com/in/mohammad-tajwar-chowdhury-962604247/" target="_blank">LinkedIn</a></div>
-          <div class="contact-item"><span>💻</span><a href="https://github.com/tajwarchy" target="_blank">github.com/tajwarchy</a></div>
-        </div>
-      </aside>
+      <p class="proj-desc">State-of-the-art multi-object tracking pipeline using YOLOv8m detection and StrongSORT with OSNet appearance embeddings, evaluated on MOT17 against a ByteTrack baseline. Includes track lifecycle management, velocity overlays, camera motion compensation, and JSON analytics.</p>
+      <div class="badges"><span class="badge">HOTA 41.6</span><span class="badge">MOTA 38.1</span><span class="badge">IDF1 50.8</span><span class="badge">+3.4 HOTA vs ByteTrack</span></div>
     </div>
 
-    <section id="about">
-      <div class="section-header">
-        <h2 class="section-title">About</h2>
-        <p class="section-subtitle">Practical computer vision work with reproducible performance and production-ready engineering.</p>
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Multi-Camera People Tracking with BEV Mapping</div><div class="proj-stack">Python · YOLOv8m · StrongSORT · OSNet · OpenCV · homography · scipy</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/multi-camera-people-tracking" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-      <div class="card">
-        <p>
-          I invested fully in hands-on skill development after completing a B.Sc. in Computer Science, independently building real-world projects across image processing, classification, segmentation,
-          tracking, person re-identification, anomaly detection, and crowd analysis.
-          Each system is built with modular Python code, rigorous evaluation, and a strong focus on delivering working perception systems.
-        </p>
+      <p class="proj-desc">End-to-end multi-camera surveillance pipeline with consistent person identities across 3 synchronized views. Cross-camera ReID uses cosine similarity and BEV projection on a floor map with trajectory animations and annotated output video.</p>
+      <div class="badges"><span class="badge">CMC@3 90.0%</span><span class="badge">3-Camera Cross-ReID</span><span class="badge">BEV Spatial Mapping</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Person Re-Identification on Market-1501</div><div class="proj-stack">Python · PyTorch · ResNet-50 IBN-a · BNNeck · FAISS · YOLOv8m · Colab T4</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/person-reidentification" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-    </section>
+      <p class="proj-desc">Full person Re-ID system in pure PyTorch: ResNet-50 IBN-a, label-smoothing CrossEntropy, hard-mined triplet loss, and FAISS cosine search. Includes video demo pipeline with persistent global IDs and t-SNE visualization.</p>
+      <div class="badges"><span class="badge">Rank-1 81.80%</span><span class="badge">mAP 60.38%</span><span class="badge">Cross-dataset: DukeMTMC-reID</span></div>
+    </div>
 
-    <section id="skills">
-      <div class="section-header">
-        <h2 class="section-title">Technical Skills</h2>
-        <p class="section-subtitle">Core skills I use daily for computer vision and deep learning projects.</p>
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Crowd Anomaly and Panic Detection</div><div class="proj-stack">Python · PyTorch · ConvLSTM · CSRNet · Optical Flow · ShanghaiTech Campus</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/crowd-anomaly-panic-detection" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-      <div class="skills-grid">
-        <article class="skill-card">
-          <h3>Languages</h3>
-          <p>Python, Shell / Bash</p>
-        </article>
-        <article class="skill-card">
-          <h3>CV / DL Frameworks</h3>
-          <p>PyTorch, torchvision, timm, segmentation-models-pytorch, Ultralytics YOLOv8, boxmot</p>
-        </article>
-        <article class="skill-card">
-          <h3>Computer Vision</h3>
-          <p>OpenCV, image classification, detection, segmentation, tracking, ReID, anomaly detection, crowd density, optical flow, medical imaging</p>
-        </article>
-        <article class="skill-card">
-          <h3>Model Architectures</h3>
-          <p>EfficientNet, DenseNet, DeepLabV3+, Mask R-CNN, YOLOv8, CSRNet, ConvLSTM</p>
-        </article>
-        <article class="skill-card">
-          <h3>Training Techniques</h3>
-          <p>Transfer learning, fine-tuning, metric learning, class-weighted loss, cosine decay, ASPP, Grad-CAM, unsupervised learning</p>
-        </article>
-        <article class="skill-card">
-          <h3>Tracking & ReID</h3>
-          <p>StrongSORT, ByteTrack, OSNet, FAISS, cross-camera ReID, homography BEV, TrackEval</p>
-        </article>
-        <article class="skill-card">
-          <h3>Augmentation</h3>
-          <p>Albumentations, torchvision transforms</p>
-        </article>
-        <article class="skill-card">
-          <h3>Evaluation</h3>
-          <p>scikit-learn, AP/AR, mIoU, HOTA/MOTA/IDF1, CMC/mAP, MAE/RMSE, AUC-ROC, TensorBoard</p>
-        </article>
-        <article class="skill-card">
-          <h3>Tools & Infra</h3>
-          <p>Git, GitHub, VS Code, Conda, Colab, Kaggle API, Apple MPS, FAISS</p>
-        </article>
+      <p class="proj-desc">Dual-stream crowd anomaly system combining density and optical flow fed into ConvLSTM to detect panic, surges, and dispersal. Outputs annotated video overlays and anomaly score timelines for real-time surveillance analysis.</p>
+      <div class="badges"><span class="badge">AUC-ROC 0.9648</span><span class="badge">F1 0.8538</span><span class="badge">30 FPS on M1</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Unsupervised Anomaly Detection in Surveillance Video</div><div class="proj-stack">Python · PyTorch · Convolutional Autoencoder · Optical Flow · OpenCV · scikit-learn</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/anomaly-detection" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-    </section>
+      <p class="proj-desc">Unsupervised anomaly detection trained on normal surveillance frames only. Dual-channel autoencoder uses grayscale frames and optical flow to flag anomalies with heatmap overlays and scored clip extraction.</p>
+      <div class="badges"><span class="badge">AUC-ROC 0.8546</span><span class="badge">EER 20.96%</span><span class="badge">Unsupervised · UCSD Ped2</span></div>
+    </div>
 
-    <section id="projects">
-      <div class="section-header">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">Selected computer vision portfolios with code, models, and deployed pipelines.</p>
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Crowd Density Estimation with CSRNet</div><div class="proj-stack">Python · PyTorch · CSRNet · VGG-16 · dilated CNN · ShanghaiTech · OpenCV</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/crowd-density-estimation-csrnet" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-      <div class="projects-grid">
+      <p class="proj-desc">CSRNet for crowd density map regression on ShanghaiTech with adaptive Gaussian ground truth. Trained with CPU/MPS inference and includes a live heatmap demo with running count overlays.</p>
+      <div class="badges"><span class="badge">Part A MAE 87.85</span><span class="badge">Part B MAE 21.12</span><span class="badge">Real-time Heatmap Demo</span></div>
+    </div>
 
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Advanced Multi-Object Tracking on MOT17</div>
-              <div class="project-stack">Python · YOLOv8m · StrongSORT · OSNet · ByteTrack · TrackEval · boxmot</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/advanced-multi-object-tracking" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built a state-of-the-art multi-object tracking pipeline using YOLOv8m detection and StrongSORT with OSNet appearance embeddings, evaluated on MOT17 against a ByteTrack baseline. Implemented track lifecycle management, velocity overlays, camera motion compensation, and JSON analytics.</p>
-          <div class="badges"><span class="badge">HOTA: 41.6</span><span class="badge">MOTA: 38.1</span><span class="badge">IDF1: 50.8</span><span class="badge">+3.4 HOTA vs ByteTrack</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Multi-Camera People Tracking with BEV Mapping</div>
-              <div class="project-stack">Python · YOLOv8m · StrongSORT · OSNet · OpenCV · homography · scipy</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/multi-camera-people-tracking" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built an end-to-end multi-camera surveillance pipeline with consistent person identities across 3 synchronized views. Cross-camera ReID uses cosine similarity and BEV projection on a floor map with trajectory animations and annotated output video.</p>
-          <div class="badges"><span class="badge">CMC@3: 90.0%</span><span class="badge">3-Camera Cross-ReID</span><span class="badge">BEV Spatial Mapping</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Person Re-Identification on Market-1501</div>
-              <div class="project-stack">Python · PyTorch · ResNet-50 IBN-a · BNNeck · FAISS · YOLOv8m · Colab T4</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/person-reidentification" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built a full person Re-ID system in pure PyTorch: ResNet-50 IBN-a, label-smoothing CrossEntropy, hard-mined triplet loss, and FAISS cosine search. Includes video demo pipeline with persistent global IDs and t-SNE visualization.</p>
-          <div class="badges"><span class="badge">Rank-1: 81.80%</span><span class="badge">mAP: 60.38%</span><span class="badge">Cross-dataset: DukeMTMC-reID</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Unsupervised Anomaly Detection in Surveillance Video</div>
-              <div class="project-stack">Python · PyTorch · Convolutional Autoencoder · Optical Flow · OpenCV · scikit-learn</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/anomaly-detection" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built an unsupervised anomaly detection system trained on normal surveillance frames only. A dual-channel autoencoder uses grayscale frames and optical flow to flag anomalies with heatmap overlays and scored clip extraction.</p>
-          <div class="badges"><span class="badge">AUC-ROC: 0.8546</span><span class="badge">EER: 20.96%</span><span class="badge">Unsupervised · UCSD Ped2</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Crowd Density Estimation with CSRNet</div>
-              <div class="project-stack">Python · PyTorch · CSRNet · VGG-16 · dilated CNN · ShanghaiTech · OpenCV</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/crowd-density-estimation-csrnet" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Implemented CSRNet for crowd density map regression on ShanghaiTech with adaptive Gaussian ground truth. Trained with CPU/MPS inference and built a live heatmap demo with running count overlays.</p>
-          <div class="badges"><span class="badge">Part A MAE: 87.85</span><span class="badge">Part B MAE: 21.12</span><span class="badge">Real-time Heatmap Demo</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Crowd Anomaly and Panic Detection</div>
-              <div class="project-stack">Python · PyTorch · ConvLSTM · CSRNet · Optical Flow · ShanghaiTech Campus</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/crowd-anomaly-panic-detection" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built a dual-stream crowd anomaly system combining density and optical flow, fed into ConvLSTM to detect panic, surges, and dispersal. Outputs annotated video overlays and anomaly score timelines for real-time surveillance analysis.</p>
-          <div class="badges"><span class="badge">AUC-ROC: 0.9648</span><span class="badge">F1: 0.8538</span><span class="badge">30 FPS on M1</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Video Tracking Analytics Pipeline</div>
-              <div class="project-stack">Python · YOLOv8 · ByteTrack · OpenCV · PyTorch MPS · SciPy</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/video-tracking-analytics" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built a real-time tracking and counting pipeline with YOLOv8 and ByteTrack. Supports webcam and video streams, trajectory trails, movement heatmaps, virtual counters, and exports tracked results to CSV and JSON.</p>
-          <div class="badges"><span class="badge">24.1 FPS on M1</span><span class="badge">MOTA ~97%</span><span class="badge">YOLOv8 + ByteTrack</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Traffic Sign Recognition on GTSRB</div>
-              <div class="project-stack">Python · PyTorch · timm · EfficientNet-B0 · Albumentations · OpenCV</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/traffic-sign-classifier" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Trained an EfficientNet-B0 classifier on GTSRB across 43 classes with two-phase fine-tuning and class-weighted loss. Inference supports webcam, single images, and batch export with external YAML hyperparameter configuration.</p>
-          <div class="badges"><span class="badge">98.10% Test Accuracy</span><span class="badge">97.86% Macro F1</span><span class="badge">43 Classes · 51K Images</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Semantic Segmentation on PASCAL VOC 2012</div>
-              <div class="project-stack">Python · PyTorch · DeepLabV3+ · ResNet-50 · Albumentations · TensorBoard</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/semantic-segmentation" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Implemented pixel-wise segmentation across 20 categories using DeepLabV3+ with ASPP and polynomial decay. Built single-image inference, video segmentation, and webcam overlay demos.</p>
-          <div class="badges"><span class="badge">68.65% mIoU</span><span class="badge">80.25% Dice</span><span class="badge">92.64% Pixel Accuracy</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Instance Segmentation with Mask R-CNN on COCO</div>
-              <div class="project-stack">Python · PyTorch · torchvision · Mask R-CNN · ResNet-50 + FPN · COCO 2017</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/instance-segmentation" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Fine-tuned Mask R-CNN on a filtered COCO subset with custom AP/AR evaluation and interactive webcam inference. Built per-instance colored masks and confidence controls for high-quality instance segmentation.</p>
-          <div class="badges"><span class="badge">AP50: 52.3%</span><span class="badge">mAP@[.5:.95]: 25.2%</span><span class="badge">AR@100: 83.1%</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Medical X-ray Classification on CheXpert</div>
-              <div class="project-stack">Python · PyTorch · DenseNet-121 · Albumentations · Grad-CAM · scikit-learn</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/medical-xray-classification" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Built a multi-label chest X-ray classifier on CheXpert with custom attention and uncertainty-aware training. Integrated Grad-CAM explainability for pathology saliency maps and clinical metric evaluation.</p>
-          <div class="badges"><span class="badge">Mean AUC: 0.873</span><span class="badge">Pleural Effusion AUC: 0.911</span><span class="badge">Grad-CAM Explainability</span></div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <div>
-              <div class="project-title">Real-Time Color Detection and Analysis App</div>
-              <div class="project-stack">Python · OpenCV · NumPy · K-Means Clustering</div>
-            </div>
-            <a class="project-link" href="https://github.com/tajwarchy/color-detection-app" target="_blank"><span class="project-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg></span>GitHub</a>
-          </div>
-          <p class="project-desc">Developed a webcam color analysis tool with Detect, Filter, and Palette modes. Implemented HSV sliders, click detection, FPS display, and screenshot export for interactive colour analysis.</p>
-          <div class="badges"><span class="badge">3 Live Modes</span><span class="badge">K-Means Palette Extraction</span><span class="badge">HSV Filtering</span></div>
-        </article>
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Video Tracking Analytics Pipeline</div><div class="proj-stack">Python · YOLOv8 · ByteTrack · OpenCV · PyTorch MPS · SciPy</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/video-tracking-analytics" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-    </section>
+      <p class="proj-desc">Real-time tracking and counting pipeline with YOLOv8 and ByteTrack. Supports webcam and video streams, trajectory trails, movement heatmaps, virtual counters, and exports tracked results to CSV and JSON.</p>
+      <div class="badges"><span class="badge">24.1 FPS on M1</span><span class="badge">MOTA ~97%</span><span class="badge">YOLOv8 + ByteTrack</span></div>
+    </div>
 
-    <section id="education">
-      <div class="section-header">
-        <h2 class="section-title">Education</h2>
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Traffic Sign Recognition on GTSRB</div><div class="proj-stack">Python · PyTorch · timm · EfficientNet-B0 · Albumentations · OpenCV</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/traffic-sign-classifier" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
       </div>
-      <div class="grid-2">
-        <div class="detail-card">
-          <h3>Bachelor of Science in Computer Science</h3>
-          <p>BRAC University · Dhaka, Bangladesh</p>
-          <p>Class of 2025</p>
-        </div>
-        <div class="detail-card" id="contact">
-          <h3>Reference</h3>
-          <p>Dr. Jannatun Noor Mukta</p>
-          <ul>
-            <li>Assistant Professor, CSE, BRAC University</li>
-            <li><a href="mailto:jannatun.noor@bracu.ac.bd">jannatun.noor@bracu.ac.bd</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      <p class="proj-desc">EfficientNet-B0 classifier on GTSRB across 43 classes with two-phase fine-tuning and class-weighted loss. Supports webcam, single-image, and batch export with YAML hyperparameter configuration.</p>
+      <div class="badges"><span class="badge">98.10% Test Accuracy</span><span class="badge">97.86% Macro F1</span><span class="badge">43 Classes · 51K Images</span></div>
+    </div>
 
-    <footer>
-      <p>© 2026 Mohammad Tajwar Chowdhury. All rights reserved.</p>
-    </footer>
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Semantic Segmentation on PASCAL VOC 2012</div><div class="proj-stack">Python · PyTorch · DeepLabV3+ · ResNet-50 · Albumentations · TensorBoard</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/semantic-segmentation" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
+      </div>
+      <p class="proj-desc">Pixel-wise segmentation across 20 categories using DeepLabV3+ with ASPP and polynomial decay. Includes single-image inference, video segmentation, and webcam overlay demos.</p>
+      <div class="badges"><span class="badge">68.65% mIoU</span><span class="badge">80.25% Dice</span><span class="badge">92.64% Pixel Accuracy</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Instance Segmentation with Mask R-CNN on COCO</div><div class="proj-stack">Python · PyTorch · torchvision · Mask R-CNN · ResNet-50 + FPN · COCO 2017</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/instance-segmentation" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
+      </div>
+      <p class="proj-desc">Fine-tuned Mask R-CNN on a filtered COCO subset with custom AP/AR evaluation and interactive webcam inference. Built per-instance colored masks and confidence controls for high-quality instance segmentation.</p>
+      <div class="badges"><span class="badge">AP50 52.3%</span><span class="badge">mAP@[.5:.95] 25.2%</span><span class="badge">AR@100 83.1%</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Medical X-ray Classification on CheXpert</div><div class="proj-stack">Python · PyTorch · DenseNet-121 · Albumentations · Grad-CAM · scikit-learn</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/medical-xray-classification" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
+      </div>
+      <p class="proj-desc">Multi-label chest X-ray classifier on CheXpert with custom attention and uncertainty-aware training. Integrated Grad-CAM explainability for pathology saliency maps and clinical metric evaluation.</p>
+      <div class="badges"><span class="badge">Mean AUC 0.873</span><span class="badge">Pleural Effusion AUC 0.911</span><span class="badge">Grad-CAM Explainability</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div><div class="proj-title">Real-Time Color Detection and Analysis App</div><div class="proj-stack">Python · OpenCV · NumPy · K-Means Clustering</div></div>
+        <a class="proj-link" href="https://github.com/tajwarchy/color-detection-app" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0.297C5.37 0.297 0 5.667 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.657 1.653.245 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.43.37.81 1.1.81 2.22 0 1.605-.015 2.897-.015 3.289 0 .315.21.694.825.576C20.565 22.097 24 17.597 24 12.297 24 5.667 18.63.297 12 .297z"/></svg>GitHub</a>
+      </div>
+      <p class="proj-desc">Webcam color analysis tool with Detect, Filter, and Palette modes. Features HSV sliders, click detection, FPS display, and screenshot export for interactive colour analysis.</p>
+      <div class="badges"><span class="badge">3 Live Modes</span><span class="badge">K-Means Palette Extraction</span><span class="badge">HSV Filtering</span></div>
+    </div>
+
   </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-header"><span class="sec-label">Education</span><div class="sec-line"></div></div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3>Bachelor of Science in Computer Science</h3>
+      <p>BRAC University · Dhaka, Bangladesh</p>
+      <p>Class of 2025</p>
+    </div>
+    <div class="edu-card">
+      <h3>Reference</h3>
+      <p>Dr. Jannatun Noor Mukta</p>
+      <ul>
+        <li>Assistant Professor, CSE, BRAC University</li>
+        <li><a href="mailto:jannatun.noor@bracu.ac.bd">jannatun.noor@bracu.ac.bd</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Mohammad Tajwar Chowdhury · Computer Vision Engineer · Dhaka, Bangladesh</p>
+</footer>
+
+</div>
 </body>
 </html>
