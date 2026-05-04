@@ -171,7 +171,8 @@ footer{text-align:center;padding-top:1.5rem;border-top:1px solid var(--border);c
   <div class="hero">
     <div class="hero-eyebrow"><span class="status-dot"></span>Open to remote opportunities</div>
     <h1>Building practical<br><span>computer vision</span><br>systems that ship.</h1>
-    <p class="hero-sub">Self-taught CV Engineer with a strong foundation in deep learning, tracking, ReID, crowd analysis, and anomaly detection — built from scratch, evaluated rigorously.</p>
+    <!-- CHANGED: removed "Self-taught", broadened scope -->
+    <p class="hero-sub">Computer Vision Engineer specializing in real-time video analytics, multi-object tracking, segmentation, and perception system development — built end-to-end, evaluated rigorously.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#projects">View Projects</a>
       <a class="btn btn-ghost" href="https://github.com/tajwarchy" target="_blank">GitHub</a>
@@ -197,8 +198,9 @@ footer{text-align:center;padding-top:1.5rem;border-top:1px solid var(--border);c
   <div class="sec-header"><span class="sec-label">About</span><div class="sec-line"></div></div>
   <div class="about-grid">
     <div class="about-text">
-      <p>I invested fully in hands-on skill development after completing my B.Sc. in Computer Science at BRAC University, independently building real-world projects across image processing, classification, segmentation, tracking, person re-identification, anomaly detection, and crowd analysis.</p>
-      <p style="margin-top:.9rem">Each system is built with modular Python code, rigorous evaluation pipelines, and a strong focus on delivering working perception systems — not just notebooks.</p>
+      <!-- CHANGED: removed "Self-taught", reframed around delivery -->
+      <p>Computer Vision Engineer with a B.Sc. in Computer Science from BRAC University, focused on building real-world perception systems across detection, segmentation, tracking, person re-identification, anomaly detection, and crowd analysis.</p>
+      <p style="margin-top:.9rem">Each system is built with modular Python code, rigorous evaluation pipelines, and a strong focus on delivering working, production-quality CV systems — not just notebooks.</p>
     </div>
     <div class="contact-block">
       <div class="ci"><div class="ci-icon">📧</div><a href="mailto:tajwarchy.work@gmail.com">tajwarchy.work@gmail.com</a></div>
@@ -221,7 +223,8 @@ footer{text-align:center;padding-top:1.5rem;border-top:1px solid var(--border);c
     <div class="skill-card"><h3>Training Techniques</h3><p>Transfer learning, fine-tuning, metric learning, class-weighted loss, cosine decay, ASPP, Grad-CAM</p></div>
     <div class="skill-card"><h3>Tracking & ReID</h3><p>StrongSORT, ByteTrack, OSNet, FAISS, cross-camera ReID, homography BEV, TrackEval</p></div>
     <div class="skill-card"><h3>Evaluation</h3><p>scikit-learn, AP/AR, mIoU, HOTA/MOTA/IDF1, CMC/mAP, MAE/RMSE, AUC-ROC, TensorBoard</p></div>
-    <div class="skill-card"><h3>Tools & Infra</h3><p>Git, GitHub, VS Code, Conda, Colab, Kaggle API, Apple MPS, FAISS, Albumentations</p></div>
+    <!-- CHANGED: added ONNX/optimization to skills -->
+    <div class="skill-card"><h3>Tools & Infra</h3><p>Git, GitHub, Conda, Colab, Apple MPS, FAISS, ONNX export, real-time inference optimization, Albumentations</p></div>
   </div>
 </section>
 
@@ -379,8 +382,9 @@ footer{text-align:center;padding-top:1.5rem;border-top:1px solid var(--border);c
   <div class="sec-header"><span class="sec-label">Contact</span><div class="sec-line"></div></div>
   <div class="contact-section">
     <div class="contact-panel">
-      <h3>Let’s build the next CV system together.</h3>
-      <p>Reach out for remote roles, collaborative research, or prototype development in multi-object tracking, ReID, anomaly detection, and crowd analytics.</p>
+      <!-- CHANGED: broadened contact pitch -->
+      <h3>Let's build something that ships.</h3>
+      <p>Open to remote roles in computer vision, video analytics, perception engineering, and applied deep learning. Available for full-time positions, contract work, and research collaboration.</p>
       <a class="btn btn-primary" href="mailto:tajwarchy.work@gmail.com">Email Me</a>
     </div>
     <div>
@@ -401,7 +405,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
   const nav = document.querySelector('.top');
-  
   navToggle.addEventListener('click', function() {
     navToggle.classList.toggle('active');
     navLinks.classList.toggle('show');
